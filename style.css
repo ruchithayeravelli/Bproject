@@ -1,0 +1,181 @@
+/* GENERAL STYLES */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f4f8;
+    color: #333;
+}
+
+/* HEADER */
+header {
+    background: linear-gradient(135deg, #8b3dff, #6f27d9);
+    color: white;
+    padding: 25px 20px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+header h1 {
+    font-size: 2.5em;
+    margin: 0 0 10px 0;
+}
+
+header p {
+    font-size: 1.2em;
+    margin: 0;
+}
+
+/* SECTIONS */
+section {
+    background-color: white;
+    margin: 20px auto;
+    padding: 25px;
+    border-radius: 12px;
+    max-width: 1000px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+/* SECTION TITLES */
+section h2 {
+    color: #8b3dff;
+    font-size: 1.8em;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #8b3dff;
+    display: inline-block;
+    padding-bottom: 5px;
+}
+
+/* PRODUCT GRID */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+/* PRODUCT CARDS */
+.product-card {
+    background-color: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    padding: 15px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.product-card img {
+    width: 100%;
+    max-width: 250px;
+    height: auto;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.product-card h3 {
+    font-size: 1.3em;
+    margin: 10px 0 5px 0;
+    color: #4a2ab7;
+}
+
+.product-card p {
+    font-size: 1.1em;
+    font-weight: bold;
+    margin: 5px 0 10px 0;
+}
+
+/* PRODUCT BUTTON */
+.product-card button {
+    display: inline-block;
+    padding: 10px 20px;
+    background: #8b3dff;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.product-card button:hover {
+    background: #6f27d9;
+    transform: scale(1.05);
+}
+
+/* CART SECTION */
+#cart-items p {
+    background-color: #f8f4ff;
+    padding: 12px 15px;
+    border-radius: 8px;
+    margin: 10px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#cart-items button {
+    background-color: #ff4d4d;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9em;
+    transition: background 0.3s ease;
+}
+
+#cart-items button:hover {
+    background-color: #e63946;
+}
+
+/* TEMPORARY PAY BUTTON */
+#pay-button {
+    display: inline-block;
+    padding: 12px 25px;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1em;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+#pay-button:hover {
+    background-color: #218838;
+    transform: scale(1.05);
+}
+
+/* PAYMENT STATUS */
+#payment-status {
+    margin-top: 12px;
+    font-weight: bold;
+    color: #28a745;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #eee;
+    font-size: 0.95em;
+    border-top: 1px solid #ddd;
+}
+
+/* RESPONSIVE ADJUSTMENTS */
+@media (max-width: 600px) {
+    section {
+        padding: 15px;
+    }
+    header h1 {
+        font-size: 2em;
+    }
+    section h2 {
+        font-size: 1.5em;
+    }
+}

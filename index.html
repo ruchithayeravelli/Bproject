@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruchitha Project</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <h1>Ruchitha Project</h1>
+        <p>Our beautiful hampers for every occasion</p>
+    </header>
+
+    <!-- HOME / WELCOME SECTION -->
+    <section>
+        <h2>Welcome</h2>
+        <p>Browse our handmade hampers and add to cart!</p>
+    </section>
+
+    <!-- PRODUCTS SECTION -->
+    <section>
+        <h2>Our Products</h2>
+        <div class="product-grid">
+            <!-- PRODUCT 1 -->
+            <div class="product-card">
+                <img src="images/hamper1.jpg" alt="Hamper 1">
+                <h3>Lovely Hamper</h3>
+                <p>Price: ₹499</p>
+                <button onclick="addToCart('Lovely Hamper', 499)">Add to Cart</button>
+            </div>
+
+            <!-- PRODUCT 2 -->
+            <div class="product-card">
+                <img src="images/hamper2.jpg" alt="Hamper 2">
+                <h3>Sweet Surprise Hamper</h3>
+                <p>Price: ₹699</p>
+                <button onclick="addToCart('Sweet Surprise Hamper', 699)">Add to Cart</button>
+            </div>
+
+            <!-- PRODUCT 3 -->
+            <div class="product-card">
+                <img src="images/hamper3.jpg" alt="Hamper 3">
+                <h3>Festive Hamper</h3>
+                <p>Price: ₹899</p>
+                <button onclick="addToCart('Festive Hamper', 899)">Add to Cart</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- CART SECTION -->
+    <section>
+        <h2>Your Cart</h2>
+        <div id="cart-items">
+            <p>No items in cart.</p>
+        </div>
+        <p id="cart-total"></p>
+
+        <!-- CENTERED PAY NOW BUTTON -->
+        <div class="pay-button-container">
+            <button id="pay-button">Pay Now</button>
+        </div>
+        <p id="payment-status"></p>
+    </section>
+
+    <!-- ABOUT US SECTION -->
+    <section>
+        <h2>About Us</h2>
+        <p>Ruchitha Project is a small business creating handmade hampers with love and care for every occasion.</p>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section>
+        <h2>Contact</h2>
+        <p>DM us on Instagram for orders.</p>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 Ruchitha Project. All Rights Reserved.</p>
+    </footer>
+
+    <!-- JS SCRIPT -->
+    <script>
+    /* -------------------------------
+       CART SYSTEM
+    ------------------------------- */
+    let cart = [];
+
+    function addToCart(name, price) {
+        const existing = cart.find(item => item.name === name);
+        if (existing) {
+            existing.quantity += 1;
+        } else {
+            cart.push({name: name, price: price, quantity: 1});
+        }
+        updateCartDisplay();
+    }
+
+    function removeFromCart(name) {
+        cart = cart.filter(item => item.name !== name);
+        updateCartDisplay();
+    }
+
+    function updateCartDisplay() {
+        const cartDiv = document.getElementById('cart-items');
+        const cartTotal = document.getElementById('cart-total');
+
+        if (cart.length === 0) {
+            cartDiv.innerHTML = "<p>No items in cart.</p>";
+            cartTotal.innerHTML = "";
+            return;
+        }
+
+        let html = "";
+        let total = 0;
+        cart.forEach(item => {
+            html += `<p>${item.name} x ${item.quantity} - ₹${item.price * item.quantity} 
+                     <button onclick="removeFromCart('${item.name}')">Remove</button></p>`;
+            total += item.price * item.quantity;
+        });
+
+        cartDiv.innerHTML = html;
+        cartTotal.innerHTML = `<strong>Total: ₹${total}</strong>`;
+    }
+
+    /* -------------------------------
+       TEMPORARY PAY NOW BUTTON
+    ------------------------------- */
+    document.getElementById('pay-button').onclick = function() {
+        const totalText = document.getElementById('cart-total').innerText;
+        if(!totalText){
+            alert("Cart is empty!");
+            return;
+        }
+        document.getElementById('payment-status').innerText = 
+            "Order received! Please contact via Instagram to complete payment.";
+
+        // Clear cart after 'fake order'
+        cart = [];
+        updateCartDisplay();
+    }
+    </script>
+
+</body>
+</html>
