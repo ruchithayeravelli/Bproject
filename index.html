@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ruchitha Project</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
     <!-- HEADER -->
@@ -68,7 +70,10 @@
 
         <!-- CENTERED PAY NOW BUTTON -->
         <div class="pay-button-container">
-            <button id="pay-button">Pay Now</button>
+            <button onclick="placeOrder('Lovely Hamper', 499)">
+                Pay Now
+            </button>
+
         </div>
         <p id="payment-status"></p>
     </section>
@@ -96,65 +101,93 @@
 
     <!-- JS SCRIPT -->
     <script>
-    /* -------------------------------
-       CART SYSTEM
-    ------------------------------- */
-    let cart = [];
+        /* -------------------------------
+           CART SYSTEM
+        ------------------------------- */
+        let cart = [];
 
-    function addToCart(name, price) {
-        const existing = cart.find(item => item.name === name);
-        if (existing) {
-            existing.quantity += 1;
-        } else {
-            cart.push({name: name, price: price, quantity: 1});
-        }
-        updateCartDisplay();
-    }
-
-    function removeFromCart(name) {
-        cart = cart.filter(item => item.name !== name);
-        updateCartDisplay();
-    }
-
-    function updateCartDisplay() {
-        const cartDiv = document.getElementById('cart-items');
-        const cartTotal = document.getElementById('cart-total');
-
-        if (cart.length === 0) {
-            cartDiv.innerHTML = "<p>No items in cart.</p>";
-            cartTotal.innerHTML = "";
-            return;
+        function addToCart(name, price) {
+            const existing = cart.find(item => item.name === name);
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                cart.push({ name: name, price: price, quantity: 1 });
+            }
+            updateCartDisplay();
         }
 
-        let html = "";
-        let total = 0;
-        cart.forEach(item => {
-            html += `<p>${item.name} x ${item.quantity} - ₹${item.price * item.quantity} 
+        function removeFromCart(name) {
+            cart = cart.filter(item => item.name !== name);
+            updateCartDisplay();
+        }
+
+        function updateCartDisplay() {
+            const cartDiv = document.getElementById('cart-items');
+            const cartTotal = document.getElementById('cart-total');
+
+            if (cart.length === 0) {
+                cartDiv.innerHTML = "<p>No items in cart.</p>";
+                cartTotal.innerHTML = "";
+                return;
+            }
+
+            let html = "";
+            let total = 0;
+            cart.forEach(item => {
+                html += `<p>${item.name} x ${item.quantity} - ₹${item.price * item.quantity} 
                      <button onclick="removeFromCart('${item.name}')">Remove</button></p>`;
-            total += item.price * item.quantity;
-        });
+                total += item.price * item.quantity;
+            });
 
-        cartDiv.innerHTML = html;
-        cartTotal.innerHTML = `<strong>Total: ₹${total}</strong>`;
-    }
-
-    /* -------------------------------
-       TEMPORARY PAY NOW BUTTON
-    ------------------------------- */
-    document.getElementById('pay-button').onclick = function() {
-        const totalText = document.getElementById('cart-total').innerText;
-        if(!totalText){
-            alert("Cart is empty!");
-            return;
+            cartDiv.innerHTML = html;
+            cartTotal.innerHTML = `<strong>Total: ₹${total}</strong>`;
         }
-        document.getElementById('payment-status').innerText = 
-            "Order received! Please contact via Instagram to complete payment.";
 
-        // Clear cart after 'fake order'
-        cart = [];
-        updateCartDisplay();
-    }
+        /* -------------------------------
+           TEMPORARY PAY NOW BUTTON
+        ------------------------------- */
+        document.getElementById('pay-button').onclick = function () {
+            const totalText = document.getElementById('cart-total').innerText;
+            if (!totalText) {
+                alert("Cart is empty!");
+                return;
+            }
+            document.getElementById('payment-status').innerText =
+                "Order received! Please contact via Instagram to complete payment.";
+
+            // Clear cart after 'fake order'
+            cart = [];
+            updateCartDisplay();
+        }
+        function placeOrder(product, price) {
+            const orderData = {
+                product: product,
+                quantity: 1,
+                price: price
+            };
+
+            fetch("http://localhost:5000/order", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(orderData)
+            })
+                .then(response => response.json())
+                .then(data => {
+                    alert("Order placed successfully!");
+                    console.log(data);
+                })
+                .catch(error => {
+                    alert("Order failed");
+                    console.error(error);
+                });
+        }
+
     </script>
+    <script src="script.js"></script>
+
 
 </body>
+
 </html>
