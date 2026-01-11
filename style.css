@@ -48,7 +48,7 @@ section h2 {
 /* PRODUCT GRID */
 .product-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 20px;
 }
 
@@ -70,7 +70,7 @@ section h2 {
 
 .product-card img {
     width: 100%;
-    max-width: 250px;
+    max-width: 220px;
     height: auto;
     border-radius: 10px;
     margin-bottom: 15px;
@@ -125,24 +125,27 @@ section h2 {
     border-radius: 6px;
     cursor: pointer;
     font-size: 0.9em;
-    transition: background 0.3s ease;
 }
 
 #cart-items button:hover {
     background-color: #e63946;
 }
 
+/* CENTER PAY BUTTON */
+.pay-button-container {
+    text-align: center;
+    margin-top: 15px;
+}
+
 /* TEMPORARY PAY BUTTON */
 #pay-button {
-    display: inline-block;
-    padding: 12px 25px;
+    padding: 12px 30px;
     background-color: #28a745;
     color: white;
     border: none;
     border-radius: 8px;
     font-size: 1.1em;
     cursor: pointer;
-    margin-top: 15px;
     transition: background 0.3s ease, transform 0.2s ease;
 }
 
@@ -169,13 +172,7 @@ footer {
 
 /* RESPONSIVE ADJUSTMENTS */
 @media (max-width: 600px) {
-    section {
-        padding: 15px;
-    }
-    header h1 {
-        font-size: 2em;
-    }
-    section h2 {
-        font-size: 1.5em;
+    .product-grid {
+        grid-template-columns: 1fr;
     }
 }
